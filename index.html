@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Community Festival Live | Level 2 LC EOS (Year 2)</title>
+  <link rel="icon" href="Assets/Logo/ulipsu-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shell.css?v=11">
+  <link rel="stylesheet" href="css/missions.css?v=11">
+</head>
+<body>
+  <div id="viewport">
+    <div id="app" data-chapter="0">
+
+      <!-- Top bar and footer are the sample project's: title left, progress tracker, icon buttons + logo right -->
+      <header class="topbar">
+        <h1 class="topbar__title" id="stageTitle">The Community Festival Live</h1>
+        <ol class="trail" id="trail" aria-label="Festival progress"></ol>
+        <nav class="topbar__tools" aria-label="Assessment tools">
+          <button class="icon-btn" id="btnHelp" type="button" aria-label="How this works" data-tip="How this works">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.7c-.8.4-1.3 1-1.3 1.9v.6"/><circle cx="12" cy="17.6" r=".6" class="fill"/></svg>
+          </button>
+          <button class="icon-btn" id="btnSound" type="button" aria-label="Mute sound" aria-pressed="false" data-tip="Sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-sound-on"><path class="fill" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-sound-off"><path class="fill" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+          </button>
+          <button class="icon-btn" id="btnFull" type="button" aria-label="Full screen" data-tip="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+          </button>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <img class="topbar__logo" src="Assets/Logo/ulipsu-logo.svg" alt="Ulipsu">
+        </nav>
+      </header>
+
+      <main class="workspace" id="workspace" tabindex="-1">
+        <div class="task-bar">
+          <p class="task-bar__text" id="taskText" aria-live="polite"></p>
+          <button class="listen" id="btnListen" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <span>Hear it again</span>
+          </button>
+        </div>
+        <div class="stage-host" id="stageHost"></div>
+      </main>
+
+      <footer class="footbar" id="footbar">
+        <div class="gate" id="gate" hidden>
+          <svg class="gate__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4 9h4l5-4v14l-5-4H4z"/><path class="gate__waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <div class="gate__main">
+            <p><span id="gateText" role="status"></span><b id="gateTime" aria-hidden="true"></b></p>
+            <div class="gate__bar" id="gateBar" role="progressbar" aria-label="Question audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gateFill"></i></div>
+          </div>
+        </div>
+        <button class="btn btn--primary" id="btnNext" type="button">
+          <span id="btnNextLabel">Start</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </footer>
+
+      <div class="stamped" id="stamped" role="status" aria-live="assertive" aria-hidden="true"></div>
+
+      <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+        <div class="modal__card">
+          <h2 id="helpTitle">How the Festival Crew works</h2>
+          <ul>
+            <li><b>Listen first.</b> Each task is read out. Everything is on screen, and you can act when the bar is full.</li>
+            <li><b>Do each task.</b> Drag things into place, or just tap them. You can also use Tab and Enter.</li>
+            <li><b>Change your mind.</b> Make another choice any time before you press Next. Tap a placed card to take it out.</li>
+            <li><b>Next locks your choice.</b> You cannot go back to an earlier task.</li>
+            <li><b>Three tokens.</b> You collect one at the end of each stop, for finishing its six tasks.</li>
+            <li><b>Your results.</b> Your score appears in the report at the very end.</li>
+          </ul>
+          <button class="btn btn--primary" id="btnHelpClose" type="button">Back to the festival</button>
+        </div>
+      </div>
+
+      <div class="modal" id="payloadModal" role="dialog" aria-modal="true" aria-labelledby="payloadTitle" hidden>
+        <div class="modal__card modal__card--wide">
+          <h2 id="payloadTitle">LMS result payload</h2>
+          <pre id="payloadView" tabindex="0"></pre>
+          <button class="btn btn--primary" id="btnPayloadClose" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rotate-msg" id="rotateMsg" aria-hidden="true">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="8" width="28" height="48" rx="5"/><path d="M8 40a24 24 0 0 0 24 18M56 24A24 24 0 0 0 32 6"/></svg>
+    <p>Turn your device sideways to open the Community Festival.</p>
+  </div>
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="narration.js?v=11"></script>
+  <script src="js/content.js?v=11"></script>
+  <script src="js/assessment.js?v=11"></script>
+  <script src="js/kit.js?v=12"></script>
+  <script src="js/missions.js?v=11"></script>
+  <script src="js/main.js?v=12"></script>
+</body>
+</html>
